@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffd6e8, #ffc1dc);
+    font-family: system-ui, sans-serif;
+}
+
+.card {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    width: 340px;
+}
+
+.kitty {
+    width: 130px;   /* bigger */
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 20px;
+    margin: 15px 0 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    background: #eee;
+    position: relative;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<!-- Cute kitty with heart -->
+<svg class="kitty" viewBox="0 0 200 200">
+  <!-- heart -->
+  <path d="M140 40
+           C140 28, 165 28, 165 45
+           C165 65, 140 75, 140 85
+           C140 75, 115 65, 115 45
+           C115 28, 140 28, 140 40Z"
+        fill="#ff4d88"/>
+
+  <!-- face -->
+  <circle cx="100" cy="110" r="60" fill="#f7c9a4"/>
+  <polygon points="50,60 75,35 85,70" fill="#f7c9a4"/>
+  <polygon points="150,60 125,35 115,70" fill="#f7c9a4"/>
+
+  <!-- eyes -->
+  <circle cx="80" cy="110" r="6" fill="#000"/>
+  <circle cx="120" cy="110" r="6" fill="#000"/>
+
+  <!-- nose -->
+  <circle cx="100" cy="125" r="4" fill="#ff6f91"/>
+
+  <!-- mouth -->
+  <path d="M90 135 Q100 145 110 135" stroke="#000" fill="none" stroke-width="3"/>
+</svg>
+
+<h1>Zhuldyz will you be my valentine?</h1>
+
+<div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+</div>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+
+no.addEventListener("mouseover", () => {
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 100 - 50;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yes.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="height:100vh;display:flex;align-items:center;justify-content:center;background:#000">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWx3eGt0YTYxcDE4ZW5iZTd1bTVpOXZpMGk1a2VidWY1czE0Z2prYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/gXXFrjHFJIMoqKr8UT/giphy.gif"
+                 style="max-width:90%;border-radius:20px;">
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
